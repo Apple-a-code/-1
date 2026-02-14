@@ -1,0 +1,681 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <title>2026 新年快乐</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(180deg, #e63946 0%, #c41e3a 30%, #b71c1c 60%, #8b0000 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(255, 215, 0, 0.18) 0%, transparent 50%),
+                radial-gradient(circle at 85% 15%, rgba(255, 182, 193, 0.22) 0%, transparent 50%),
+                radial-gradient(circle at 50% 85%, rgba(255, 228, 181, 0.16) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .cloud {
+            position: fixed;
+            font-size: 80px;
+            opacity: 0.3;
+            animation: cloudFloat 20s linear infinite;
+            z-index: 0;
+        }
+        .cloud-1 { top: 10%; left: -100px; animation-duration: 30s; }
+        .cloud-2 { top: 40%; right: -100px; animation-duration: 25s; animation-direction: reverse; }
+        .cloud-3 { top: 70%; left: -100px; animation-duration: 35s; }
+        @keyframes cloudFloat {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 100px)); }
+        }
+        .coin {
+            position: fixed;
+            font-size: 30px;
+            opacity: 0.4;
+            animation: coinFall 10s linear infinite;
+            z-index: 0;
+        }
+        @keyframes coinFall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        .canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .blessings-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .blessing-word {
+            position: absolute;
+            font-size: 20px;
+            font-weight: bold;
+            color: rgba(255, 223, 186, 0.95);
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+            white-space: nowrap;
+        }
+        .blessing-word.left {
+            animation: floatUpLeft 7s ease-out forwards;
+        }
+        .blessing-word.right {
+            animation: floatUpRight 7s ease-out forwards;
+        }
+        @keyframes floatUpLeft {
+            0% { opacity: 0; transform: translateX(-50px) translateY(80px) scale(0.6); }
+            10% { opacity: 1; transform: translateX(-30px) translateY(40px) scale(1); }
+            90% { opacity: 0.7; transform: translateX(-80px) translateY(-350px) scale(1.15); }
+            100% { opacity: 0; transform: translateX(-100px) translateY(-450px) scale(1.25); }
+        }
+        @keyframes floatUpRight {
+            0% { opacity: 0; transform: translateX(50px) translateY(80px) scale(0.6); }
+            10% { opacity: 1; transform: translateX(30px) translateY(40px) scale(1); }
+            90% { opacity: 0.7; transform: translateX(80px) translateY(-350px) scale(1.15); }
+            100% { opacity: 0; transform: translateX(100px) translateY(-450px) scale(1.25); }
+        }
+        .main-content {
+            position: relative;
+            z-index: 10;
+            padding: 15px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            padding: 25px 0 15px;
+        }
+        .year-title {
+            font-size: 17px;
+            color: #ffe4b5;
+            letter-spacing: 8px;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        .main-title {
+            font-size: 56px;
+            color: #ffd700;
+            text-shadow: 
+                0 0 25px rgba(255, 215, 0, 0.6),
+                0 0 50px rgba(255, 215, 0, 0.35),
+                0 4px 8px rgba(0, 0, 0, 0.3);
+            font-weight: bold;
+            letter-spacing: 5px;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        .horse-container {
+            text-align: center;
+            margin: 15px 0;
+        }
+        .horse-icon {
+            font-size: 100px;
+            filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.7));
+            animation: horsePulse 3s ease-in-out infinite;
+        }
+        @keyframes horsePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        .card {
+            background: linear-gradient(145deg, rgba(255, 250, 240, 0.96) 0%, rgba(255, 245, 230, 0.94) 100%);
+            border-radius: 28px;
+            padding: 28px 24px;
+            box-shadow: 
+                0 25px 70px rgba(0, 0, 0, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #d4af37, #ffd700, #d4af37);
+        }
+        .hongbao-container {
+            text-align: center;
+            padding: 15px 0;
+        }
+        .hongbao-btn {
+            width: 180px;
+            height: 220px;
+            background: linear-gradient(180deg, #ff4444 0%, #cc0000 50%, #aa0000 100%);
+            border-radius: 15px 15px 25px 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(204, 0, 0, 0.5);
+            animation: hongbaoShake 0.6s ease-in-out infinite;
+            border: 3px solid #ffdd00;
+        }
+        .hongbao-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ffdd00 0%, #ffaa00 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255, 221, 0, 0.6);
+        }
+        .hongbao-btn::after {
+            content: '福';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 42px;
+            color: #cc0000;
+            font-weight: bold;
+            font-family: 'Songti SC', serif;
+        }
+        .hongbao-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 40px rgba(204, 0, 0, 0.6);
+        }
+        @keyframes hongbaoShake {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        .hongbao-result {
+            display: none;
+            text-align: center;
+            padding: 15px 0;
+        }
+        .hongbao-amount {
+            font-size: 52px;
+            color: #c41e3a;
+            font-weight: bold;
+            margin: 10px 0;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .hongbao-amount small {
+            font-size: 28px;
+            color: #8b6914;
+        }
+        .hongbao-message {
+            font-size: 20px;
+            color: #8b6914;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+        .blessing-message {
+            font-size: 20px;
+            line-height: 2.2;
+            color: #c41e3a;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .blessing-line1 {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #c41e3a 0%, #e74c3c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            display: block;
+        }
+        .blessing-line2 {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: 4px;
+            display: block;
+        }
+        .blessing-line3 {
+            font-size: 18px;
+            color: #8b6914;
+            letter-spacing: 1px;
+            display: block;
+        }
+        .reunion-section {
+            text-align: center;
+            margin: 25px 0 15px;
+        }
+        .reunion-title {
+            font-size: 26px;
+            background: linear-gradient(135deg, #d4af37 0%, #ffd700 50%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 18px;
+            letter-spacing: 6px;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .reunion-image {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+            margin-bottom: 18px;
+            border: 3px solid rgba(212, 175, 55, 0.3);
+        }
+        .reunion-image img {
+            width: 100%;
+            display: block;
+        }
+        .wishes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin: 20px 0 5px;
+        }
+        .wish-item {
+            background: linear-gradient(145deg, #fffaf0 0%, #fff5e6 100%);
+            border-radius: 18px;
+            padding: 18px 12px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        .wish-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+        .wish-icon {
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+        .wish-text {
+            font-size: 17px;
+            color: #8b6914;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .firecracker-btn {
+            background: linear-gradient(145deg, #c41e3a 0%, #a01830 50%, #8b0000 100%);
+            color: #ffd700;
+            border: none;
+            padding: 18px 48px;
+            font-size: 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 
+                0 12px 35px rgba(196, 30, 58, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            letter-spacing: 3px;
+            display: block;
+            margin: 15px auto 25px;
+        }
+        .firecracker-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                0 18px 45px rgba(196, 30, 58, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        .firecracker-btn:active {
+            transform: translateY(-1px);
+        }
+        .lantern {
+            position: fixed;
+            font-size: 55px;
+            animation: lanternSwing 3.5s ease-in-out infinite;
+            z-index: 5;
+            filter: drop-shadow(0 0 25px rgba(255, 100, 100, 0.7));
+        }
+        .lantern-1 { top: 15px; left: 15px; }
+        .lantern-2 { top: 15px; right: 15px; animation-delay: -1.7s; }
+        @keyframes lanternSwing {
+            0%, 100% { transform: rotate(-6deg); }
+            50% { transform: rotate(6deg); }
+        }
+        .footer {
+            text-align: center;
+            padding: 25px 0 30px;
+            color: rgba(255, 228, 181, 0.9);
+            font-size: 15px;
+            letter-spacing: 2px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        .counter {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            background: linear-gradient(145deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5));
+            color: #ffd700;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 15px;
+            z-index: 100;
+            font-weight: bold;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="cloud cloud-1">☁️</div>
+    <div class="cloud cloud-2">☁️</div>
+    <div class="cloud cloud-3">☁️</div>
+    
+    <div class="coin" style="left: 10%; animation-delay: 0s;">🪙</div>
+    <div class="coin" style="left: 30%; animation-delay: 2s;">🪙</div>
+    <div class="coin" style="left: 50%; animation-delay: 4s;">🪙</div>
+    <div class="coin" style="left: 70%; animation-delay: 1s;">🪙</div>
+    <div class="coin" style="left: 90%; animation-delay: 3s;">🪙</div>
+
+    <div class="lantern lantern-1">🏮</div>
+    <div class="lantern lantern-2">🏮</div>
+    
+    <canvas class="canvas-container" id="fireworksCanvas"></canvas>
+    <div class="blessings-container" id="blessingsContainer"></div>
+    
+    <div class="main-content">
+        <div class="header">
+            <div class="year-title">2026 农历马年</div>
+            <div class="main-title">新年快乐</div>
+        </div>
+        
+        <div class="horse-container">
+            <div class="horse-icon">🐴</div>
+        </div>
+        
+        <button class="firecracker-btn" onclick="triggerFireworks()">🧨 放烟花 🧨</button>
+        
+        <div class="card">
+            <div class="blessing-message">
+                <span class="blessing-line1">祝刘岩</span>
+                <span class="blessing-line2">新年快乐</span>
+                <span class="blessing-line3">阖家团圆，喜乐平安</span>
+            </div>
+            <div class="hongbao-container" id="hongbaoContainer">
+                <div class="hongbao-btn" onclick="openHongbao()"></div>
+            </div>
+            <div class="hongbao-result" id="hongbaoResult">
+                <div class="hongbao-amount"><small>¥</small> <span id="hongbaoAmount">0.00</span></div>
+                <div class="hongbao-message" id="hongbaoMessage">恭喜发财！</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="reunion-title">阖家团圆</div>
+            
+            <div class="wishes-grid">
+                <div class="wish-item">
+                    <div class="wish-icon">💰</div>
+                    <div class="wish-text">财源广进</div>
+                </div>
+                <div class="wish-item">
+                    <div class="wish-icon">❤️</div>
+                    <div class="wish-text">平安喜乐</div>
+                </div>
+                <div class="wish-item">
+                    <div class="wish-icon">🏠</div>
+                    <div class="wish-text">阖家团圆</div>
+                </div>
+                <div class="wish-item">
+                    <div class="wish-icon">🎊</div>
+                    <div class="wish-text">万事如意</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            恭祝新春快乐 · 阖家幸福安康
+        </div>
+    </div>
+    
+    <div class="counter" id="blessingCounter">祝福: 0/99</div>
+
+    <script>
+        const blessings = [
+            "新年快乐", "万事如意", "心想事成", "阖家欢乐", "财运亨通",
+            "步步高升", "身体健康", "平安喜乐", "马到成功", "龙马精神",
+            "一马当先", "万马奔腾", "车水马龙", "人强马壮", "金马玉堂",
+            "春风得意", "喜气洋洋", "福星高照", "吉星高照", "鸿运当头",
+            "财源广进", "金玉满堂", "富贵吉祥", "吉祥如意", "万事大吉",
+            "大吉大利", "年年有余", "岁岁平安", "竹报平安", "安居乐业",
+            "家庭和睦", "和和美美", "团团圆圆", "幸福美满", "美满幸福",
+            "事业有成", "前程似锦", "锦绣前程", "鹏程万里", "大展宏图",
+            "宏图大展", "工作顺利", "学业进步", "金榜题名", "功成名就",
+            "健康长寿", "福寿安康", "寿比南山", "福如东海", "福寿双全",
+            "笑口常开", "喜笑颜开", "眉开眼笑", "心花怒放", "欢天喜地",
+            "喜气临门", "喜上眉梢", "双喜临门", "五福临门", "六六大顺",
+            "八方来财", "九州同庆", "十全十美", "百业兴旺", "千事吉祥",
+            "万事胜意", "花好月圆", "天作之合", "百年好合", "永结同心",
+            "早生贵子", "儿孙满堂", "子孙绕膝", "天伦之乐", "其乐融融",
+            "四季平安", "五谷丰登", "风调雨顺", "国泰民安", "天下太平",
+            "新年快乐", "新春大吉", "春节快乐", "恭喜发财", "红包拿来"
+        ];
+
+        let blessingCount = 0;
+        const counter = document.getElementById('blessingCounter');
+
+        function updateCounter() {
+            blessingCount++;
+            if (blessingCount > 99) blessingCount = 1;
+            counter.textContent = `祝福: ${blessingCount}/99`;
+        }
+
+        function createBlessing() {
+            const container = document.getElementById('blessingsContainer');
+            const word = document.createElement('div');
+            const isLeft = Math.random() > 0.5;
+            word.className = 'blessing-word ' + (isLeft ? 'left' : 'right');
+            word.textContent = blessings[Math.floor(Math.random() * blessings.length)];
+            if (isLeft) {
+                word.style.left = (Math.random() * 15 + 5) + '%';
+            } else {
+                word.style.left = (Math.random() * 15 + 75) + '%';
+            }
+            word.style.bottom = '0px';
+            word.style.animationDuration = (6 + Math.random() * 4) + 's';
+            container.appendChild(word);
+            updateCounter();
+            setTimeout(() => word.remove(), 10000);
+        }
+
+        setInterval(createBlessing, 800);
+
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let firecrackerParticles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor(x, y, color, velocityX, velocityY, size, life) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocityX = velocityX;
+                this.velocityY = velocityY;
+                this.size = size;
+                this.life = life;
+                this.maxLife = life;
+                this.gravity = 0.05;
+            }
+
+            update() {
+                this.velocityY += this.gravity;
+                this.x += this.velocityX;
+                this.y += this.velocityY;
+                this.life--;
+                this.velocityX *= 0.99;
+            }
+
+            draw() {
+                const alpha = this.life / this.maxLife;
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function createFirework(x, y) {
+            const colors = ['#ffd700', '#ff6b6b', '#ff9ff3', '#54a0ff', '#5f27cd', '#00d2d3', '#ff8c00', '#ff1493'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const particleCount = 80 + Math.floor(Math.random() * 60);
+
+            for (let i = 0; i < particleCount; i++) {
+                const angle = (Math.PI * 2 * i) / particleCount;
+                const velocity = 3 + Math.random() * 5;
+                const velocityX = Math.cos(angle) * velocity;
+                const velocityY = Math.sin(angle) * velocity;
+                const size = 2 + Math.random() * 3;
+                const life = 80 + Math.random() * 40;
+                particles.push(new Particle(x, y, color, velocityX, velocityY, size, life));
+            }
+        }
+
+        function createFirecracker(x, y) {
+            const colors = ['#ff4444', '#ff6b6b', '#ff8888', '#ffaaaa'];
+            for (let i = 0; i < 20; i++) {
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const velocityX = (Math.random() - 0.5) * 6;
+                const velocityY = -2 - Math.random() * 4;
+                const size = 3 + Math.random() * 4;
+                const life = 40 + Math.random() * 20;
+                firecrackerParticles.push(new Particle(x, y, color, velocityX, velocityY, size, life));
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(26, 15, 10, 0.15)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            particles = particles.filter(p => p.life > 0);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            firecrackerParticles = firecrackerParticles.filter(p => p.life > 0);
+            firecrackerParticles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        function randomFireworks() {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * (canvas.height / 2);
+            createFirework(x, y);
+        }
+        setInterval(randomFireworks, 2000);
+
+        function triggerFireworks() {
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * (canvas.height * 0.6) + 50;
+                    createFirework(x, y);
+                }, i * 200);
+            }
+
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const x = canvas.width / 2 + (Math.random() - 0.5) * 200;
+                    const y = canvas.height - 50;
+                    createFirecracker(x, y);
+                }, i * 100);
+            }
+
+            for (let i = 0; i < 5; i++) {
+                setTimeout(createBlessing, i * 300);
+            }
+        }
+
+        const hongbaoMessages = [
+            "恭喜发财，红包拿来！",
+            "新年行大运！",
+            "马到成功！",
+            "万事如意！",
+            "财源广进！",
+            "心想事成！",
+            "阖家幸福！",
+            "平安喜乐！"
+        ];
+
+        function openHongbao() {
+            const container = document.getElementById('hongbaoContainer');
+            const result = document.getElementById('hongbaoResult');
+            const amount = document.getElementById('hongbaoAmount');
+            const message = document.getElementById('hongbaoMessage');
+            
+            const luckyAmounts = [5.20, 6.66, 8.88, 9.99, 13.14, 66.66, 88.88, 99.99];
+            const randomAmount = luckyAmounts[Math.floor(Math.random() * luckyAmounts.length)];
+            amount.textContent = randomAmount.toFixed(2);
+            message.textContent = hongbaoMessages[Math.floor(Math.random() * hongbaoMessages.length)];
+            
+            container.style.display = 'none';
+            result.style.display = 'block';
+            
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    createFirework(
+                        Math.random() * canvas.width,
+                        Math.random() * (canvas.height * 0.6) + 50
+                    );
+                }, i * 150);
+            }
+        }
+
+        for (let i = 0; i < 3; i++) {
+            setTimeout(createBlessing, i * 500);
+        }
+    </script>
+</body>
+</html>
